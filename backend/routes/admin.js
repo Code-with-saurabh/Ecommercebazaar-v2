@@ -151,23 +151,50 @@ router.get(
   })
 );
 
-/** One dashboard payload: account counts + order/product/review volume. */
+/** Dashboard payload: counts, revenue, low stock, recent orders. */
 router.get(
   '/stats',
   asyncHandler(async (_req, res) => {
     const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
 
-    const [totalUsers, admins, disabled, newUsers7d, totalOrders, orderStatuses, totalProducts, totalReviews] =
-      await Promise.all([
-        User.countDocuments(),
-        User.countDocuments({ role: 'admin' }),
-        User.countDocuments({ isActive: false }),
-        User.countDocuments({ createdAt: { $gte: weekAgo } }),
-        Order.countDocuments(),
-        Order.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
-        Product.countDocuments(),
-        Review.countDocuments(),
-      ]);
+    const [
+      totalUsers,
+      admins,
+      disabled,
+      newUsers7d,
+      totalOrders,
+      orderStatuses,
+      totalProducts,
+      totalReviews,
+      revenueRows,
+      lowStock,
+      recentOrders,
+    ] = await Promise.all([
+      User.countDocuments(),
+      User.countDocuments({ role: 'admin' }),
+      User.countDocuments({ isActive: false }),
+      User.countDocuments({ createdAt: { $gte: weekAgo } }),
+      Order.countDocuments(),
+      Order.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
+      Product.countDocuments(),
+      Review.countDocuments(),
+      // cancelled orders never count as revenue
+      Order.aggregate([
+        { $match: { status: { $ne: 'cancelled' } } },
+        { $group: { _id: null, total: { $sum: '$total' } } },
+      ]),
+      Product.find({ isActive: true, $expr: { $lte: ['$stock', '$lowStockThreshold'] } })
+        .select('name sku stock lowStockThreshold')
+        .sort({ stock: 1 })
+        .limit(8)
+        .lean(),
+      Order.find()
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .select('orderNumber status total createdAt user')
+        .populate('user', 'username')
+        .lean(),
+    ]);
 
     const ordersByStatus = {};
     for (const row of orderStatuses) ordersByStatus[row._id || 'unknown'] = row.count;
@@ -177,6 +204,9 @@ router.get(
       orders: { total: totalOrders, byStatus: ordersByStatus },
       products: totalProducts,
       reviews: totalReviews,
+      revenue: Math.round(((revenueRows[0] && revenueRows[0].total) || 0) * 100) / 100,
+      lowStock,
+      recentOrders,
     });
   })
 );

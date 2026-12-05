@@ -1,0 +1,11 @@
+# Build context filters for backend/Dockerfile.prod.
+node_modules
+coverage
+.env
+.env.*
+!.env.example
+*.log
+Dockerfile*
+docker-compose*.yml
+README.md
+tests

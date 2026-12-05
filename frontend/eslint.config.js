@@ -3,7 +3,15 @@ const globals = require('globals');
 const reactHooks = require('eslint-plugin-react-hooks');
 
 module.exports = [
-  { ignores: ['dist/**', 'node_modules/**', 'coverage/**'] },
+  {
+    ignores: [
+      'dist/**',
+      'node_modules/**',
+      'coverage/**',
+      // Tailwind v4 CSS-first config is TypeScript; not part of the app bundle
+      'tailwind.config.ts',
+    ],
+  },
   js.configs.recommended,
   {
     files: ['**/*.{js,jsx}'],
@@ -25,7 +33,15 @@ module.exports = [
     },
   },
   {
-    files: ['vite.config.js', 'eslint.config.js', 'scripts/**/*.js', 'tests/**/*.js'],
+    files: [
+      'vite.config.js',
+      'vite.config.mjs',
+      'eslint.config.js',
+      'dev-proxy-target.mjs',
+      'dev-proxy-target.test.mjs',
+      'scripts/**/*.{js,mjs,cjs}',
+      'tests/**/*.{js,mjs,cjs}',
+    ],
     languageOptions: { globals: { ...globals.node } },
   },
 ];

@@ -1,5 +1,7 @@
 /* Design tokens first — everything downstream reads from them */
 @import './tokens.css';
+/* Tailwind utilities (no preflight) for ui/ primitives */
+@import './tailwind.css';
 
     /* width */
     ::-webkit-scrollbar {

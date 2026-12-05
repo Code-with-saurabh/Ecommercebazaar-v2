@@ -8,6 +8,9 @@ import { ProductGridSkeleton } from '../../components/Skeleton/Skeleton';
 import { useProducts } from '../../hooks/useProducts';
 import { post } from '../../api';
 import { useToast } from '../../components/Toast/Toast.jsx';
+import Reveal from '../../components/Reveal/Reveal';
+import { Input } from '../../components/ui/Input';
+import { Button } from '../../components/ui/Button';
 
 /** One API-backed row; loading/error stay local so the other row is untouched. */
 function NewArrivals() {
@@ -17,17 +20,19 @@ function NewArrivals() {
   return (
     <section className="bz-section">
       <div className="bz-shell">
-        <header className="bz-section__head">
-          <div>
-            <h2 className="bz-title bz-section__title">New arrivals</h2>
-          </div>
-          <Link to="/products" className="bz-link">
-            View all
-            <span className="material-symbols-outlined" aria-hidden="true">
-              arrow_forward
-            </span>
-          </Link>
-        </header>
+        <Reveal>
+          <header className="bz-section__head">
+            <div>
+              <h2 className="bz-title bz-section__title">New arrivals</h2>
+            </div>
+            <Link to="/products" className="bz-link">
+              View all
+              <span className="material-symbols-outlined" aria-hidden="true">
+                arrow_forward
+              </span>
+            </Link>
+          </header>
+        </Reveal>
 
         {loading ? (
           <ProductGridSkeleton count={4} />
@@ -39,11 +44,15 @@ function NewArrivals() {
             </button>
           </div>
         ) : (
-          items?.length ? <div className="bz-grid">
-            {(items || []).map(product => (
-              <Card key={product._id} product={product} />
-            ))}
-          </div> : <p>No new arrivals are listed right now.</p>
+          items?.length ? (
+            <Reveal>
+              <div className="bz-grid">
+                {(items || []).map(product => (
+                  <Card key={product._id} product={product} />
+                ))}
+              </div>
+            </Reveal>
+          ) : <p>No new arrivals are listed right now.</p>
         )}
       </div>
     </section>
@@ -74,7 +83,7 @@ function Newsletter() {
 
   return (
     <section className="bz-news">
-      <div className="bz-shell bz-news__inner">
+      <Reveal className="bz-shell bz-news__inner">
         <div>
           <h2 className="bz-title bz-news__title">Notes from Bazaar</h2>
           <p className="bz-news__sub">New arrivals and restocks, occasionally.</p>
@@ -88,20 +97,21 @@ function Newsletter() {
           </p>
         ) : (
           <form className="bz-news__form" onSubmit={handleSubmit}>
-            <input
+            <Input
               type="email"
               required
               value={email}
               onChange={event => setEmail(event.target.value)}
               placeholder="you@example.com"
               aria-label="Email address"
+              className="h-12 w-auto min-w-0 flex-1"
             />
-            <button type="submit" className="bz-btn bz-btn--primary" disabled={pending}>
+            <Button type="submit" disabled={pending}>
               {pending ? 'Subscribing...' : 'Subscribe'}
-            </button>
+            </Button>
           </form>
         )}
-      </div>
+      </Reveal>
     </section>
   );
 }

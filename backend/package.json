@@ -11,6 +11,8 @@
     "test": "node tests/api.test.cjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "seed:admin": "node scripts/seed-admin.js",
     "seed:products": "node scripts/seed.js"
   },
@@ -28,6 +30,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.12.0",
-    "globals": "^17.13.0"
+    "globals": "^17.13.0",
+    "prettier": "^3.10.2"
   }
 }

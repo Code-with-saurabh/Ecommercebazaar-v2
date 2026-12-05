@@ -1,0 +1,6 @@
+# Build context filters for Dockerfile.prebuilt (host node_modules + sources).
+coverage
+.env*
+*.log
+Dockerfile*
+tests

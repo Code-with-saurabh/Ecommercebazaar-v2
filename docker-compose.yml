@@ -1,0 +1,57 @@
+# Local full-stack stack: API + website (+ optional MongoDB).
+# Usage:
+#   docker compose up --build
+#   docker compose up --build --scale api=2     # horizontal scale example
+# Website: http://localhost:8080   API: http://localhost:5000
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: bazaar-backend:local
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+      # Override in .env / compose.override.yml for real deployments
+      mongoURL: ${mongoURL:-mongodb://mongo:27017/ecommerce}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      TRUST_PROXY: "true"
+    ports:
+      - "5000:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Same-origin /api via nginx is NOT configured here; browser hits API
+        # on :5000. Set VITE_API_URL for a custom public API origin.
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000}
+        VITE_SITE_URL: ${VITE_SITE_URL:-}
+    image: bazaar-frontend:local
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

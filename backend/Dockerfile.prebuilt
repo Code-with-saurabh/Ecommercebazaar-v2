@@ -1,0 +1,18 @@
+# Backend — package a host-built node_modules (offline / air-gapped runtime).
+# Prerequisite: `npm ci --omit=dev` on the host so node_modules/ exists.
+# Build:  docker build -f Dockerfile.prebuilt -t bazaar-backend:prebuilt .
+
+FROM node:22-alpine AS runtime
+WORKDIR /app
+ENV NODE_ENV=production \
+    PORT=5000
+RUN addgroup -S app && adduser -S app -G app
+COPY --chown=app:app package.json package-lock.json ./
+COPY --chown=app:app node_modules ./node_modules
+COPY --chown=app:app . .
+RUN npm prune --omit=dev
+USER app
+EXPOSE 5000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:5000/api/health >/dev/null || exit 1
+CMD ["node", "server.js"]

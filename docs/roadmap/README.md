@@ -11,6 +11,7 @@ concrete tasks, suggested implementation and acceptance criteria.
 | **2** | [`commerce-core.md`](commerce-core.md) | Real commerce: products in DB, cart persistence, orders, payments, admin | Medium–Large | Very high — makes it a real store |
 | **3** | [`quality-security.md`](quality-security.md) | Tests, lint, CI, security hardening, code quality | Medium | High — makes it safe and maintainable |
 | **4** | [`scale-deploy.md`](scale-deploy.md) | Performance, deployment, SEO, a11y, monitoring, i18n | Medium | Medium–High — makes it production-grade |
+| **5** | [`design-features.md`](design-features.md) | Gaps vs. the Stitch design brief: admin order queue, product CRUD, coupons, review moderation | Medium | High — the brief promises them, only the backend exists |
 
 ## Priority matrix
 

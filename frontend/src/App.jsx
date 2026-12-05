@@ -5,6 +5,7 @@ import { Switch, Route } from 'react-router-dom';
 import Header from './layout/Header/main';
 import Footer from './layout/Footer/main';
 import ScrollToTop from './components/ScrollToTop';
+import { useHideOnScroll } from './hooks/useGsap';
 import {
   HomeSkeleton,
   ProductGridSkeleton,
@@ -62,6 +63,8 @@ function LazyRoute({ component: Component, componentProps, fallback, ...routePro
 function App() {
   // local cart <-> server cart (guest cookie / account), see hooks/useCartSync
   useEffect(startCartSync, []);
+  // sticky header hides on scroll-down, returns on scroll-up (GSAP)
+  useHideOnScroll();
 
   return (
     <>

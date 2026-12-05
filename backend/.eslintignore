@@ -1,0 +1,5 @@
+# Synced with eslint.config.js `ignores` (ESLint 10 flat config is authoritative).
+node_modules/
+public/
+coverage/
+*.min.js

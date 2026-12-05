@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "entry": [
+    "frontend/src/main.jsx",
+    "frontend/src/**/*.{test,spec}.{js,jsx}",
+    "backend/server.js",
+    "backend/scripts/**/*.js",
+    "backend/tests/**/*.{js,cjs}"
+  ],
+  "project": [
+    "frontend/src/**/*.{js,jsx,ts,tsx}",
+    "backend/{config,middleware,models,routes,utils}/**/*.js",
+    "backend/*.{js,cjs}"
+  ],
+  "ignore": [
+    "frontend/public/**",
+    "frontend/dist/**",
+    "backend/seed/**",
+    "photos/**",
+    "docs/**",
+    "progress/**"
+  ],
+  "ignoreDependencies": [
+    "eslint-plugin-react-hooks"
+  ]
+}

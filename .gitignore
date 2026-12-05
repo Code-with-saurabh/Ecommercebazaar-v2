@@ -24,6 +24,11 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
+# tooling caches
+.eslintcache
+.knip.cache/
+*.tsbuildinfo
+
 # reference clone of the old dist (not part of this project)
 old-site/
 

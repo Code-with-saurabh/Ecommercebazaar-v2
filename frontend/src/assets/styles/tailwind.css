@@ -1,0 +1,21 @@
+/* Tailwind v4: theme + utilities only — skip preflight so the existing
+   Haute Modernist design system (tokens.css / page CSS) stays intact.
+   Use Tailwind classes for new UI primitives; never fight .bz-* rules. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --color-bz-bg: #faf9f6;
+  --color-bz-surface: #ffffff;
+  --color-bz-surface-low: #f4f3f0;
+  --color-bz-hairline: #e5e4de;
+  --color-bz-ink: #1e1e1e;
+  --color-bz-ink-2: #4a4a48;
+  --color-bz-teal: #285f51;
+  --color-bz-teal-deep: #204b40;
+  --color-bz-crimson: #ef233c;
+  --color-bz-crimson-deep: #b80025;
+  --font-sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}

@@ -37,6 +37,7 @@ export default function LazyImage({
   ...imgProps
 }) {
   const wrapperRef = useRef(null);
+  const imgRef = useRef(null);
   const [nearViewport, setNearViewport] = useState(eager);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -68,13 +69,27 @@ export default function LazyImage({
     return () => observer.disconnect();
   }, [nearViewport, eager, src, rootMargin]);
 
-  // A new src is a new image: reset the flags or the old state leaks.
-  useEffect(() => {
+  // A new src is a new image: reset during render (not in an effect) so the
+  // first paint with the new src never keeps the previous image's is-loaded
+  // state — and a mount-effect can never clobber a fast onLoad (cached bytes).
+  const [prevSrc, setPrevSrc] = useState(src);
+  if (prevSrc !== src) {
+    setPrevSrc(src);
     setLoaded(false);
     setFailed(false);
-  }, [src]);
+  }
 
+  // Cached images can be complete before React attaches onLoad — the load
+  // event never re-fires, so without this check the img stays opacity:0.
   const shouldRender = (nearViewport || eager) && Boolean(src) && !failed;
+  useEffect(() => {
+    if (!shouldRender) return;
+    const img = imgRef.current;
+    if (!img || !img.complete) return;
+    if (img.naturalWidth > 0) setLoaded(true);
+    else if (img.currentSrc || img.src) setFailed(true);
+  }, [shouldRender, src]);
+
   const status = loaded ? 'is-loaded' : shouldRender ? 'is-loading' : 'is-idle';
 
   return (
@@ -85,6 +100,8 @@ export default function LazyImage({
     >
       {shouldRender && (
         <img
+          key={src}
+          ref={imgRef}
           src={src}
           alt={alt}
           width={width}

@@ -1,0 +1,8 @@
+# Build context filters for Dockerfile.prebuilt (only dist + nginx config needed).
+node_modules
+src
+public
+docs
+*.log
+.env*
+Dockerfile*

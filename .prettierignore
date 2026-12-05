@@ -1,0 +1,43 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+frontend/dist/
+frontend/build/
+coverage/
+*.min.js
+*.min.css
+
+# Lockfiles (never reformat)
+package-lock.json
+**/package-lock.json
+
+# Generated / seed data (large JSON, machine-written)
+backend/seed/*.json
+photos/
+progress/
+old-site/
+opencode.ai
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temp
+*.log
+temp-*.log
+lint-out.txt
+.opencode/
+
+# Vite / tooling caches
+.vite/
+.turbo/
+.cache/
+
+# Non-Prettier sources (no plugin installed)
+Dockerfile*
+nginx.conf
+docker-compose*.yml
+*.md
+!README.md

@@ -216,6 +216,7 @@ function Detail({ id }) {
               {!product.inStock && <span className="bz-pdp__badge-oos">Out of stock</span>}
             </div>
             <LazyImage
+              key={gallery}
               src={gallery}
               alt={product.name}
               className="bz-pdp__figure-img"

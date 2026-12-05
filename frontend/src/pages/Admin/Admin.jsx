@@ -2,20 +2,22 @@
 import { Link, useHistory, useLocation } from 'react-router-dom';
 import { isLoggedIn, isAdmin } from '../../utils/session';
 import { ListSkeleton } from '../../components/Skeleton/Skeleton';
+import { Button } from '../../components/ui/Button';
 import './Admin.css';
 
 /**
  * /admin - admin shell: shared header + stats entry, shareable sub-views.
  *
- * The active view lives in ?view= (users | orders | products | coupons |
- * reviews) so every section is deep-linkable, exactly like /account?tab=.
- * Each view fetches its own data; `bump` re-triggers a reload without
- * resetting the view's filters or page.
+ * The active view lives in ?view= (dashboard | users | orders | products |
+ * coupons | reviews) so every section is deep-linkable, exactly like
+ * /account?tab=. Each view fetches its own data; `bump` re-triggers a reload
+ * without resetting the view's filters or page.
  *
  * Guarding happens twice on purpose: this page bounces non-admins to /login
  * (UX), and every endpoint the views call sits behind requireRole('admin')
  * on the API (security - a modified client cannot talk its way in).
  */
+const AdminDashboard = lazy(() => import('./AdminDashboard'));
 const AdminUsers = lazy(() => import('./AdminUsers'));
 const AdminOrders = lazy(() => import('./AdminOrders'));
 const AdminProducts = lazy(() => import('./AdminProducts'));
@@ -23,6 +25,7 @@ const AdminCoupons = lazy(() => import('./AdminCoupons'));
 const AdminReviews = lazy(() => import('./AdminReviews'));
 
 const VIEWS = [
+  { id: 'dashboard', label: 'Dashboard', title: 'Overview' },
   { id: 'users', label: 'Users', title: 'Account directory' },
   { id: 'orders', label: 'Orders', title: 'Order queue' },
   { id: 'products', label: 'Products', title: 'Catalog' },
@@ -42,7 +45,7 @@ function Admin() {
   }, [allowed, history]);
 
   const queryView = new URLSearchParams(location.search).get('view');
-  const view = VIEWS.some(item => item.id === queryView) ? queryView : 'users';
+  const view = VIEWS.some(item => item.id === queryView) ? queryView : 'dashboard';
   const current = VIEWS.find(item => item.id === view);
 
   if (!allowed) return null; // redirecting to /login
@@ -54,9 +57,9 @@ function Admin() {
           <p className="bz-caps">Store administration</p>
           <h1>{current.title}</h1>
         </div>
-        <button type="button" className="bz-btn bz-btn--outline" onClick={() => setBump(value => value + 1)}>
+        <Button variant="outline" size="sm" onClick={() => setBump(value => value + 1)}>
           Refresh
-        </button>
+        </Button>
       </header>
 
       <nav className="admin-nav" aria-label="Admin sections">
@@ -73,6 +76,7 @@ function Admin() {
       </nav>
 
       <Suspense fallback={<ListSkeleton rows={6} />}>
+        {view === 'dashboard' && <AdminDashboard bump={bump} />}
         {view === 'users' && <AdminUsers bump={bump} />}
         {view === 'orders' && <AdminOrders bump={bump} />}
         {view === 'products' && <AdminProducts bump={bump} />}

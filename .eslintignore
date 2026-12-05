@@ -1,0 +1,9 @@
+# Kept for tools that still read .eslintignore.
+# ESLint 10 uses the flat config `ignores` in eslint.config.js — keep both in sync.
+node_modules/
+dist/
+build/
+coverage/
+frontend/dist/
+frontend/build/
+*.min.js
