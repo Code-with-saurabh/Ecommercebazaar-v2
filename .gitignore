@@ -23,6 +23,10 @@ yarn-error.log*
 # misc
 .DS_Store
 Thumbs.db
+opencode.ai
+lint-out.txt
+temp-*.log
+temp-*.err.log
 
 # tooling caches
 .eslintcache

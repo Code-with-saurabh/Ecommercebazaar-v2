@@ -1,6 +1,6 @@
 /* ==========================================================================
    Bazaar design system — "Haute Modernist Editorial"
-   Source: frontend/Design/haute_modernist_editorial/DESIGN.md
+   Source: docs/design/haute_modernist_editorial/DESIGN.md
    One place for tokens + shared primitives. Page styles consume the
    variables; nothing here is page-specific.
    ========================================================================== */

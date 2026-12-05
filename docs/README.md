@@ -13,6 +13,9 @@ start with what the project is, then features, then the future roadmap.
 | [`api/`](api/) | Backend endpoints, request/response, data model | While working on the backend |
 | [`roadmap/`](roadmap/) | Future improvements — 4 phases, prioritised | When deciding what to build next |
 | [`contributing/`](contributing/) | Code style, naming rules, git workflow | Before writing code |
+| [`reviews/`](reviews/) | Commercial review, before/after evidence, handoff | Continuing redesign work |
+| [`design/`](design/) | Design-system sources & screen mocks | Working on the visual system |
+| [`screenshots/`](screenshots/) | App & deployment screenshots | Sharing UI state |
 
 ## Quick links
 

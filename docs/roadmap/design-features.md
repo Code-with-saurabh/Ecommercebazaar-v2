@@ -1,6 +1,6 @@
 # Design → Features gap analysis (from STITCH-HOMEPAGE-BRIEF.md)
 
-**Date:** 2026-11-26 · **Source:** [`STITCH-HOMEPAGE-BRIEF.md`](../../STITCH-HOMEPAGE-BRIEF.md)
+**Date:** 2026-11-26 · **Source:** [`STITCH-HOMEPAGE-BRIEF.md`](STITCH-HOMEPAGE-BRIEF.md)
 **Status:** Admin panel work below is in progress.
 
 The brief is the ₹20 crore design spec. Redesign phases 1–3 (commits
